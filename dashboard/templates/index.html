@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgenticOps | Infrastructure Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>AgenticOps</h2>
+                <span>INFRASTRUCTURE PLATFORM</span>
+            </div>
+        </div>
+
+        <nav>
+            <p class="nav-label">MONITORING</p>
+            <a class="nav-item active" href="/">◈ Overview</a>
+            <a class="nav-item" href="#virtual-machines">▦ Virtual Machines</a>
+            <a class="nav-item" href="#performance">⌁ Performance</a>
+            <a class="nav-item" href="#alerts">⚑ Alerts</a>
+
+            <p class="nav-label">SYSTEM</p>
+            <a class="nav-item" href="/docs" target="_blank">⌘ API Documentation</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Proxmox connection
+            <strong>Connected</strong>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">INFRASTRUCTURE / MONITORING</p>
+                <h1>Overview</h1>
+            </div>
+            <div class="topbar-right">
+                <span id="last-updated">Waiting for data...</span>
+                <button id="refresh-button">↻ Refresh</button>
+            </div>
+        </header>
+
+        <section class="section-heading">
+            <div>
+                <h2>Infrastructure health</h2>
+                <p>Live view of your latest collected metrics</p>
+            </div>
+            <span class="health-pill" id="health-status">Checking...</span>
+        </section>
+
+        <section class="metrics-grid">
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>HOST CPU</span>
+                    <span class="metric-icon">⌁</span>
+                </div>
+                <div class="metric-value" id="host-cpu">--</div>
+                <div class="metric-subtitle" id="cpu-cores">CPU utilisation</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="cpu-bar"></div>
+                </div>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>HOST MEMORY</span>
+                    <span class="metric-icon">▤</span>
+                </div>
+                <div class="metric-value" id="host-memory">--</div>
+                <div class="metric-subtitle" id="memory-detail">Memory utilisation</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="memory-bar"></div>
+                </div>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>ROOT FILESYSTEM</span>
+                    <span class="metric-icon">▣</span>
+                </div>
+                <div class="metric-value" id="host-disk">--</div>
+                <div class="metric-subtitle" id="disk-detail">Disk utilisation</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="disk-bar"></div>
+                </div>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span>VIRTUAL MACHINES</span>
+                    <span class="metric-icon">▦</span>
+                </div>
+                <div class="metric-value" id="vm-total">--</div>
+                <div class="metric-subtitle" id="vm-detail">VM inventory</div>
+                <div class="vm-status-bar">
+                    <div id="running-bar"></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel" id="performance">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Resource performance</h2>
+                        <p>Historical host utilisation</p>
+                    </div>
+                    <span class="panel-tag">HISTORY</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="performance-chart"></canvas>
+                </div>
+            </article>
+
+            <article class="panel" id="alerts">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Alert centre</h2>
+                        <p>Latest collected alerts</p>
+                    </div>
+                    <span class="panel-tag">STATUS</span>
+                </div>
+                <div id="alert-list" class="alert-list">
+                    Loading alerts...
+                </div>
+            </article>
+        </section>
+
+        <section class="panel vm-panel" id="virtual-machines">
+            <div class="panel-heading">
+                <div>
+                    <h2>Virtual machines</h2>
+                    <p>Proxmox guest inventory</p>
+                </div>
+                <span class="panel-tag" id="vm-count-label">-- MACHINES</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>VMID</th>
+                            <th>NAME</th>
+                            <th>TYPE</th>
+                            <th>STATUS</th>
+                            <th>CPU</th>
+                            <th>MEMORY</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vm-table">
+                        <tr>
+                            <td colspan="6">Loading inventory...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <span>AGENTICOPS · INFRASTRUCTURE MONITORING</span>
+            <span>API VERSION 0.1.0</span>
+        </footer>
+    </main>
+</div>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

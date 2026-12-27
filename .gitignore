@@ -1,0 +1,27 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local infrastructure certificates
+*.pem
+*.key
+*.crt
+
+# Local runtime data
+data/metrics/
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+*.bak.*
